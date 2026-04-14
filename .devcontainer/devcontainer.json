@@ -1,0 +1,30 @@
+{
+    "name": "Variance Dashboard - ABC Manufacturing",
+    "image": "mcr.microsoft.com/devcontainers/python:3.11",
+    
+    "postCreateCommand": "pip install -r requirements.txt && python data_generator.py && echo '✅ Setup Complete! Run: python app.py'",
+    
+    "forwardPorts": [8050],
+    
+    "portsAttributes": {
+        "8050": {
+            "label": "📊 Variance Dashboard",
+            "onAutoForward": "openBrowser",
+            "visibility": "public"
+        }
+    },
+    
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-toolsai.jupyter"
+            ],
+            "settings": {
+                "python.defaultInterpreterPath": "/usr/local/bin/python",
+                "terminal.integrated.defaultProfile.linux": "bash"
+            }
+        }
+    }
+}
